@@ -12,7 +12,6 @@ import {
 export const SendPromptParamsSchema = z.object({
   target: GeminiTargetSchema,
   prompt: z.string().min(1),
-  skill: z.string().optional(),
   timeoutMs: z.number().int().positive().optional(),
   newTab: z.boolean().optional(),
 });

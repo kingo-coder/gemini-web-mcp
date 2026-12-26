@@ -37,12 +37,6 @@ export function registerGeminiTools(
           .describe(
             "Optional Gemini chat URL, chat ID, manifest alias, or project URL within this server's allowed scope. Defaults to the configured/active session.",
           ),
-        skill: z
-          .string()
-          .optional()
-          .describe(
-            "Optional Gemini /skill name to invoke with this prompt (e.g., 'code-review').",
-          ),
         timeoutMs: z
           .number()
           .int()
@@ -51,14 +45,12 @@ export function registerGeminiTools(
           .describe("Optional timeout in milliseconds to wait for Gemini's response."),
       },
     },
-    async ({ prompt, target, skill, timeoutMs }) => {
+    async ({ prompt, target, timeoutMs }) => {
       try {
         const resolved = scope.resolveTarget(target);
-        const effectiveSkill = skill ?? scope.config.defaultSkill;
         const result = await broker.sendPrompt({
           target: resolved,
           prompt,
-          ...(effectiveSkill ? { skill: effectiveSkill } : {}),
           timeoutMs: timeoutMs ?? scope.config.timeoutMs,
         });
 
@@ -252,19 +244,16 @@ export function registerGeminiTools(
           .min(1)
           .optional()
           .describe("Optional first prompt to send immediately in the new chat."),
-        skill: z.string().optional().describe("Optional Gemini /skill name to invoke."),
         timeoutMs: z.number().int().positive().optional(),
       },
     },
-    async ({ prompt, skill, timeoutMs }) => {
+    async ({ prompt, timeoutMs }) => {
       try {
         const newTarget = scope.resolveNewChatTarget();
         if (prompt) {
-          const effectiveSkill = skill ?? scope.config.defaultSkill;
           const result = await broker.sendPrompt({
             target: newTarget,
             prompt,
-            ...(effectiveSkill ? { skill: effectiveSkill } : {}),
             timeoutMs: timeoutMs ?? scope.config.timeoutMs,
             newTab: true,
           });

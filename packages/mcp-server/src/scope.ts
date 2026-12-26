@@ -205,7 +205,6 @@ export class SessionScopeManager {
           }
         : null,
       detectedParentProject: this.detectedParentProject ?? null,
-      defaultSkill: this.config.defaultSkill ?? null,
       allowUnscoped: this.config.allowUnscoped,
     };
   }

@@ -175,7 +175,6 @@ describe("Gemini DOM Driver & Sidebar Extractor", () => {
     });
 
     const result = await sendPromptInPage(doc, "Summarize RL", {
-      skill: "study-tutor",
       settleMs: 120,
       timeoutMs: 3000,
     });
@@ -183,7 +182,7 @@ describe("Gemini DOM Driver & Sidebar Extractor", () => {
     // Confirm .ql-clipboard was never touched
     expect(doc.querySelector(".ql-clipboard")!.textContent).toBe("");
     expect(result.replyMarkdown).toBe("Final **answer** ready.");
-    expect(extractTurnsFromDom(doc)[0]!.markdown).toBe("/study-tutor Summarize RL");
+    expect(extractTurnsFromDom(doc)[0]!.markdown).toBe("Summarize RL");
   });
 
   it("extracts project landing page title and child chats from <project-chat-history>", () => {

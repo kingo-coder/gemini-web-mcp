@@ -1,6 +1,6 @@
 # `gemini-web-mcp` (Gemini Tab-Bridge MCP)
 
-Connect any MCP-compatible AI agent (Claude Code, Cursor, Antigravity, Windsurf, custom agents) to your signed-in **`gemini.google.com`** browser session — **without API keys** — supporting individual chats, whole Gemini Projects/Notebooks (`/notebook/<uuid>`), `/skill` prefixes, and full Markdown conversation history.
+Connect any MCP-compatible AI agent (Claude Code, Cursor, Antigravity, Windsurf, custom agents) to your signed-in **`gemini.google.com`** browser session — **without API keys** — supporting individual chats, whole Gemini Projects/Notebooks (`/notebook/<uuid>`), and full Markdown conversation history.
 
 ## Architecture
 
@@ -101,7 +101,7 @@ Click the **Gemini Tab-Bridge** extension icon in Chrome, paste the token, and c
 }
 ```
 
-### Pin to a Custom Multi-Chat JSON Manifest (with optional `/skill`)
+### Pin to a Custom Multi-Chat JSON Manifest
 ```json
 {
   "mcpServers": {
@@ -110,9 +110,7 @@ Click the **Gemini Tab-Bridge** extension icon in Chrome, paste the token, and c
       "args": [
         "/ABSOLUTE/PATH/TO/gemini-web-mcp/packages/mcp-server/dist/index.js",
         "--project",
-        "/ABSOLUTE/PATH/TO/gemini-project.json",
-        "--skill",
-        "code-review"
+        "/ABSOLUTE/PATH/TO/gemini-project.json"
       ]
     }
   }
@@ -124,7 +122,6 @@ Example `gemini-project.json`:
 {
   "name": "My Research Workspace",
   "projectUrl": "https://gemini.google.com/notebook/706377f9-ec81-4cc3-acc0-c00901a255e6",
-  "defaultSkill": "study-tutor",
   "chats": [
     { "alias": "mdp-lab", "chatId": "25eb40a88ef9db1f" },
     { "alias": "rl-search", "chatId": "3a4800275175cf37" }
@@ -138,7 +135,6 @@ Example `gemini-project.json`:
 | --- | --- | --- |
 | `--target <url-or-id>` | `GEMINI_TARGET` | Pin to a Gemini chat URL/ID or Project/Notebook URL |
 | `--project <url-or-file>` | `GEMINI_PROJECT` | Pin to a native `/notebook/<uuid>` URL or local JSON manifest |
-| `--skill <name>` | `GEMINI_SKILL` | Optional Gemini `/skill` prepended to prompts |
 | `--account <index>` | `GEMINI_ACCOUNT_INDEX` | Google multi-account index (`/u/<index>`) |
 | `--allow-unscoped` | `GEMINI_ALLOW_UNSCOPED=1` | Allow accessing chats outside the pinned scope |
 | `--timeout <ms>` | `GEMINI_MCP_TIMEOUT_MS` | Response timeout in ms (default `180000`) |

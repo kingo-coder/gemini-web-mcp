@@ -90,7 +90,6 @@ export const ProjectManifestSchema = z.object({
   name: z.string().min(1),
   accountIndex: z.number().int().nonnegative().optional(),
   projectUrl: z.string().optional(),
-  defaultSkill: z.string().optional(),
   chats: z.array(ProjectManifestChatSchema).default([]),
 });
 

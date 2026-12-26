@@ -16,8 +16,6 @@ export interface McpServerConfig {
   projectManifest?: ProjectManifest;
   /** Default Google account index (/u/N). */
   accountIndex?: number;
-  /** Optional Gemini /skill name to prepend to prompts. */
-  defaultSkill?: string;
   /** Whether agent calls may access chats outside the pinned target/project. */
   allowUnscoped: boolean;
   /** Max time to wait for Gemini generation (ms). */
@@ -97,11 +95,6 @@ export function parseMcpServerConfig(
     pinnedTarget = parseGeminiTarget(targetRaw, { accountIndex });
   }
 
-  const defaultSkill =
-    getFlagValue(args, "--skill") ??
-    env.GEMINI_SKILL ??
-    projectManifest?.defaultSkill;
-
   const timeoutRaw = getFlagValue(args, "--timeout") ?? env.GEMINI_MCP_TIMEOUT_MS;
   const timeoutMs =
     timeoutRaw && /^\d+$/.test(timeoutRaw)
@@ -124,7 +117,6 @@ export function parseMcpServerConfig(
     ...(pinnedTarget ? { pinnedTarget } : {}),
     ...(projectManifest ? { projectManifest } : {}),
     ...(accountIndex !== undefined ? { accountIndex } : {}),
-    ...(defaultSkill ? { defaultSkill } : {}),
     allowUnscoped,
     timeoutMs,
     brokerHost: env.GEMINI_MCP_HOST ?? "127.0.0.1",

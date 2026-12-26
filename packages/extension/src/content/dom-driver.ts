@@ -273,7 +273,6 @@ export async function readConversationHistory(
 }
 
 export interface SendPromptDomOptions {
-  skill?: string;
   timeoutMs?: number;
   settleMs?: number;
   selectors?: SelectorCatalog;
@@ -377,11 +376,7 @@ export async function sendPromptInPage(
   const initialLastModelText =
     getLatestModelPanel(doc, selectors)?.panel.textContent?.trim() ?? "";
 
-  const fullPrompt = options.skill
-    ? `/${options.skill.replace(/^\/+/, "")} ${prompt}`
-    : prompt;
-
-  injectPromptText(doc, editor, fullPrompt);
+  injectPromptText(doc, editor, prompt);
 
   // Wait briefly for Angular to swap the Mic (Dictate) button to the Send button
   let sendBtn: HTMLButtonElement | null = null;

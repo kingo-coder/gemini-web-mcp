@@ -30,7 +30,6 @@ async function main(): Promise<void> {
         "Options:",
         "  --target <url-or-id>              Pin to a Gemini chat URL/ID or Project/Notebook URL",
         "  --project <url-or-manifest.json>  Pin to a Gemini Project/Notebook or JSON manifest",
-        "  --skill <name>                    Optional Gemini /skill to apply to prompts",
         "  --account <index>                 Google multi-account index (/u/<index>)",
         "  --allow-unscoped                  Allow accessing chats outside the pinned scope",
         "  --timeout <ms>                    Response timeout in ms (default: 180000)",

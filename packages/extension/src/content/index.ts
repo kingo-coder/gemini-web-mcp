@@ -8,7 +8,6 @@ export type ContentScriptRequest =
   | {
       action: "send_prompt";
       prompt: string;
-      skill?: string;
       timeoutMs?: number;
       selectorOverrides?: SelectorOverrides;
     }
@@ -40,7 +39,6 @@ chrome.runtime.onMessage.addListener(
         if (message.action === "send_prompt") {
           const selectors = mergeSelectors(message.selectorOverrides);
           const result = await sendPromptInPage(document, message.prompt, {
-            ...(message.skill ? { skill: message.skill } : {}),
             ...(message.timeoutMs ? { timeoutMs: message.timeoutMs } : {}),
             selectors,
           });

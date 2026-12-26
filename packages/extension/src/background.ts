@@ -259,7 +259,6 @@ async function executeRpc(req: RpcRequest): Promise<unknown> {
     const domResult = await sendToTab<Record<string, unknown>>(tab.id!, {
       action: "send_prompt",
       prompt: params.prompt,
-      skill: params.skill,
       timeoutMs: params.timeoutMs,
       selectorOverrides: cfg.selectorOverrides,
     });
