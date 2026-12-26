@@ -43,8 +43,10 @@ AI Agent(s) ──(stdio MCP)──▶ Thin MCP Server ──(WS + Token)──�
 
 ## Quick Start
 
-### 1. Install & Build
+### 1. Clone, Install & Build
 ```bash
+git clone https://github.com/kingo-coder/gemini-web-mcp.git
+cd gemini-web-mcp
 pnpm install
 pnpm build
 ```
