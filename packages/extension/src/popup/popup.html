@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini Tab-Bridge (MCP)</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="title-row">
+        <h1>Gemini Tab-Bridge</h1>
+        <span id="status-pill" class="pill disconnected">Disconnected</span>
+      </div>
+      <p id="status-detail" class="subtitle">Local MCP bridge for gemini.google.com</p>
+    </header>
+
+    <section class="card">
+      <div class="row-between">
+        <div>
+          <strong>Automation</strong>
+          <div class="hint">Pause to immediately block all agent requests</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="pause-toggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <label for="port-input">Broker Port</label>
+      <input id="port-input" type="number" min="1024" max="65535" value="41937" />
+
+      <label for="token-input">Pairing Token (from <code>gemini-web-mcp token</code>)</label>
+      <input id="token-input" type="password" placeholder="Paste 64-char local token" />
+
+      <button id="save-btn" type="button">Save &amp; Connect</button>
+    </section>
+
+    <section class="card">
+      <div class="section-header">Active Gemini Tabs</div>
+      <ul id="tabs-list" class="tabs-list">
+        <li class="empty">No open gemini.google.com tabs</li>
+      </ul>
+    </section>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Tab-Bridge (MCP)",
+  "version": "0.1.0",
+  "description": "Connects your signed-in gemini.google.com tabs to local AI agents via Model Context Protocol (no API keys required).",
+  "permissions": ["tabs", "tabGroups", "storage", "alarms", "scripting"],
+  "host_permissions": ["https://gemini.google.com/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Gemini Tab-Bridge (MCP)",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
